@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Surprise 💘</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+body {
+  margin: 0;
+  height: 100vh;
+  font-family: Arial, sans-serif;
+  background: linear-gradient(135deg, #ffc0cb, #b5e2ff, #f6c1ff);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  overflow: hidden;
+}
+
+.card {
+  background: white;
+  padding: 30px;
+  border-radius: 20px;
+  text-align: center;
+  width: 300px;
+}
+
+button {
+  padding: 12px 20px;
+  border-radius: 25px;
+  border: none;
+  font-size: 16px;
+}
+
+#yes {
+  background: hotpink;
+  color: white;
+}
+
+#no {
+  position: absolute;
+}
+
+.heart {
+  position: absolute;
+  animation: float 6s linear infinite;
+}
+
+@keyframes float {
+  from { transform: translateY(100vh); }
+  to { transform: translateY(-10vh); }
+}
+</style>
+</head>
+
+<body>
+
+<div class="card" id="card">
+  <h2>Harls 💖</h2>
+  <p>Will you be my Valentine?</p>
+  <button id="yes">Yes 💕</button>
+  <button id="no">No</button>
+</div>
+
+<script>
+setInterval(() => {
+  const h = document.createElement('div');
+  h.className = 'heart';
+  h.innerText = '💗';
+  h.style.left = Math.random() * 100 + 'vw';
+  document.body.appendChild(h);
+  setTimeout(() => h.remove(), 6000);
+}, 400);
+
+document.getElementById('no').onmouseover = () => {
+  no.style.left = Math.random() * 80 + 'vw';
+  no.style.top = Math.random() * 80 + 'vh';
+};
+
+document.getElementById('yes').onclick = () => {
+  document.getElementById('card').innerHTML =
+    '<h2>YAY 💘</h2><p>You’re my Valentine 🥰</p>';
+};
+</script>
+
+</body>
+</html>
